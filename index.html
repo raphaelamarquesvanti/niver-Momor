@@ -96,8 +96,8 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
 @media(min-width:760px){.grade{columns:3}}
 .grade .pola{break-inside:avoid;margin-bottom:16px}
 /* pazes */
-#trilho{position:relative;height:90px;margin:24px 0;max-width:520px}
-#trilho span{position:absolute;top:8px;font-size:58px;line-height:1;color:var(--rosa);transition:left .1s linear,right .1s linear}
+#trilho{max-width:520px;margin:10px 0}
+#bonecos{display:block;width:100%;height:320px}
 /* presente */
 #caixa{height:360px;width:100%;cursor:pointer;touch-action:pan-y}
 #frase{font:clamp(1.5rem,6vw,2.3rem)/1.35 var(--t);margin:20px auto;color:var(--ouro);min-height:2.7em}
@@ -252,7 +252,7 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
     <h2>A gente briga. E se escolhe.</h2>
     <p>Não tivemos tempo de nos conhecer antes, então fomos nos conhecendo já de mãos dadas. Teve vez que a imatura fui eu. Teve vez que foi você.</p>
     <p>Mesmo assim, o seu amor é o mais sincero que eu já senti. Segure o botão até a gente fazer as pazes.</p>
-    <div id="trilho" aria-hidden="true"><span id="h1" style="left:0">♥</span><span id="h2" style="right:0">♥</span></div>
+    <div id="trilho"><canvas id="bonecos" role="img" aria-label="Dois bonequinhos em 3D, um meu e um seu"></canvas></div>
     <button id="segurar">Segurar para fazer as pazes</button>
     <p id="feito" aria-live="polite" style="margin-top:16px"></p>
   </div>
@@ -393,9 +393,8 @@ $('#grade').innerHTML=[['quase','Quase…'],['carro','…e foi'],['bico','Sincro
 
 /* pazes */
 let p=0,seg=null;const bs=$('#segurar');
-function mover(){const w=$('#trilho').clientWidth/2-30;$('#h1').style.left=p*w+'px';$('#h2').style.right=p*w+'px'}
 function parar(){clearInterval(seg);seg=null}
-function comecar(){if(seg)return;seg=setInterval(()=>{p=Math.min(1,p+.025);mover();if(p===1){parar();chuvaEm($('#trilho'));$('#feito').textContent='Pazes feitas. Como sempre: a gente volta um para o outro.'}},40)}
+function comecar(){if(seg)return;seg=setInterval(()=>{p=Math.min(1,p+.015);if(p===1){parar();chuvaEm($('#trilho'));$('#feito').textContent='Pazes feitas. Como sempre: a gente volta um para o outro.'}},40)}
 bs.onpointerdown=comecar;bs.onpointerup=bs.onpointerleave=bs.onpointercancel=parar;bs.oncontextmenu=e=>e.preventDefault();
 bs.style.cssText='touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none';
 bs.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();comecar()}};bs.onkeyup=parar;
@@ -448,6 +447,56 @@ $('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco
   [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,12,32),om);l.position.set(s*.4,.55,0);l.rotation.z=s*-.5;tp.add(l)});
   tp.position.y=1.15;gr.add(tp);gr.position.y=-1;d.s.add(gr);
   d.f=t=>{gr.rotation.y=t*.5;if(aberto){abrindo=Math.min(1,abrindo+.015);tp.position.y=1.15+abrindo*1.1;tp.rotation.z=-abrindo*.55;tp.position.x=abrindo*1.5}else tp.position.y=1.15+Math.abs(Math.sin(t*2))*.07}}
+ /* nós dois em miniatura */
+ const e=cena($('#bonecos'),9.6);
+ if(e){
+  const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
+  const poe=(pai,geo,m,x=0,y=0,z=0,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);pai.add(o);return o};
+  const esf=new THREE.SphereGeometry(1,32,24),cil=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,24),arco=(r,t,a)=>new THREE.TorusGeometry(r,t,10,28,a);
+  function boneco(ela){
+   const g=new THREE.Group(),pele=M(ela?0xe9b896:0xdca583),cabelo=M(ela?0x4a2a1a:0x7a5a42),branco=M(0xfaf5ee),escuro=M(0x2a2326),barba=M(0x3a271e),boca=M(ela?0xc4455f:0x9c5348);
+   /* pernas e corpo */
+   const pernas=[-.2,.2].map(x=>{const q=new THREE.Group();q.position.set(x,.95,0);g.add(q);poe(q,cil(.15,.13,.9),ela?pele:escuro,0,-.45,0);poe(q,esf,ela?branco:escuro,0,-.9,.08,.17,.1,.27);return q});
+   if(ela){poe(g,cil(.3,.72,1.1),branco,0,1.15,0);poe(g,cil(.28,.34,.55),branco,0,1.82,0)}
+   else{poe(g,cil(.43,.36,1.1),branco,0,1.55,0);poe(g,cil(.37,.37,.16),escuro,0,.98,0);for(let i=0;i<3;i++)poe(g,esf,escuro,0,1.85-i*.25,.43-i*.017,.025)}
+   /* braços, presos no ombro */
+   const bracos=[-1,1].map(l=>{const q=new THREE.Group();q.position.set(l*(ela?.33:.47),2.0,0);g.add(q);poe(q,cil(.13,.11,.5),branco,0,-.22,0);poe(q,cil(.1,.09,.45),pele,0,-.65,0);poe(q,esf,pele,0,-.92,0,.12);q.userData.l=l;return q});
+   /* cabeça */
+   const c=new THREE.Group();c.position.y=2.75;g.add(c);
+   poe(c,esf,pele,0,0,0,.66,.68,.62);
+   [-1,1].forEach(l=>{poe(c,esf,pele,l*.66,-.02,0,.1,.13,.07);poe(c,esf,escuro,l*.23,.04,.59,.065,.08,.04);poe(c,esf,branco,l*.23+.025,.07,.625,.02);
+    const sob=poe(c,arco(.12,.022,2.2),cabelo,l*.23,.12,.6);sob.rotation.z=.47;poe(c,esf,M(0xe88a86),l*.38,-.17,.5,.09,.055,.04)});
+   poe(c,esf,pele,0,-.08,.63,.07,.09,.08);
+   const sorriso=poe(c,arco(.14,.026,2.5),boca,0,-.19,.6);sorriso.rotation.z=Math.PI+.32;
+   if(ela){
+    const topo=poe(c,new THREE.SphereGeometry(1,32,24,0,6.284,0,1.25),cabelo,0,.02,-.02,.71,.73,.69);topo.rotation.x=-.28;
+    poe(c,esf,cabelo,0,-.3,-.28,.76,.95,.45);
+    [-1,1].forEach(l=>{for(let i=0;i<6;i++)poe(c,esf,cabelo,l*(.61+.07*Math.sin(i*2.1)),.15-i*.23,.06-.04*i,.19,.2,.19);
+     poe(c,arco(.17,.025,6.284),escuro,l*.23,.04,.66);const haste=poe(c,cil(.018,.018,.5),escuro,l*.52,.08,.42);haste.rotation.set(Math.PI/2,0,l*-.2);haste.rotation.y=l*.5;poe(c,esf,M(0xf4c24f),l*.69,-.2,.02,.045)});
+    poe(c,cil(.018,.018,.13),escuro,0,.07,.67).rotation.z=Math.PI/2;
+   }else{
+    const topo=poe(c,new THREE.SphereGeometry(1,32,24,0,6.284,0,1.22),M(0x6a4a37),0,.012,-.015,.68,.705,.645);topo.rotation.x=-.32;
+    const bigode=poe(c,arco(.14,.038,2.4),barba,0,-.29,.6);bigode.rotation.z=.37;
+    poe(c,esf,barba,0,-.5,.46,.16,.18,.11);poe(c,esf,barba,0,-.33,.57,.05,.05,.03);
+   }
+   g.userData={pernas,bracos,cabeca:c};return g}
+  const ele=boneco(false),ela=boneco(true);ela.scale.setScalar(.92);
+  const grupo=new THREE.Group();grupo.add(ele,ela);grupo.position.y=-1.9;e.s.add(grupo);
+  const forma=new THREE.Shape();forma.moveTo(0,-.9);forma.bezierCurveTo(-1.5,.1,-.9,1.2,0,.45);forma.bezierCurveTo(.9,1.2,1.5,.1,0,-.9);
+  const hg=new THREE.ExtrudeGeometry(forma,{depth:.3,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:4});hg.center();
+  const amor=new THREE.Mesh(hg,M(0xee5f83));grupo.add(amor);
+  let q=0,fim=0;
+  e.f=t=>{
+   q+=(p-q)*.15;fim+=((p>=1?1:0)-fim)*.08;const anda=seg&&p<1?1:0;
+   [[ele,-1],[ela,1]].forEach(([b,l])=>{const u=b.userData;
+    b.position.x=l*(2.3-1.75*q);b.position.y=Math.abs(Math.sin(t*9))*.1*anda+Math.abs(Math.sin(t*3+l))*.04*(1-anda)+Math.sin(Math.min(1,fim)*Math.PI)*.25;
+    b.rotation.y=-l*(.35+.3*q+.35*fim);b.rotation.z=l*.07*fim;
+    u.pernas.forEach((perna,i)=>perna.rotation.x=Math.sin(t*9+i*Math.PI)*.5*anda);
+    u.bracos.forEach(br=>{const dentro=br.userData.l===-l;br.rotation.z=br.userData.l*(.22-(dentro?.25*fim:0));br.rotation.x=dentro?-1.35*fim+Math.sin(t*9)*.3*anda:Math.sin(t*9+2)*.3*anda});
+    u.cabeca.rotation.z=l*.14*fim});
+   amor.scale.setScalar(.45*fim*(1+.08*Math.sin(t*6)));amor.position.set(0,3.95+.12*Math.sin(t*2),0);amor.rotation.y=t;
+  };
+ }
  function loop(ms){const t=calmo?0:ms/1000;cenas.forEach(o=>{if(!o.v)return;const w=o.cv.clientWidth,h=o.cv.clientHeight;
   if(o.w!==w||o.h!==h){o.w=w;o.h=h;o.r.setSize(w,h,false);o.c.aspect=w/h;o.c.updateProjectionMatrix()}
   o.f(t);o.r.render(o.s,o.c)});requestAnimationFrame(loop)}
