@@ -112,6 +112,7 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
 #cena p{font:clamp(1.35rem,5.4vw,2.2rem)/1.35 var(--t);margin:0;max-width:19em}
 #cena svg{width:min(92vw,560px);height:auto;color:var(--rosa)}
 #nene{animation:nasce 2s 2.2s both;transform-origin:452px 170px}
+#nene path{fill:none;stroke:var(--ouro);stroke-width:7;stroke-dasharray:14 11;opacity:1}
 #fechar{position:absolute;top:12px;right:12px;padding:10px 15px;background:#ffffff1c;color:var(--bege)}
 #toque{position:absolute;bottom:14px;left:0;right:0;margin:auto;font-size:.85rem;opacity:.5}
 @keyframes surge{from{opacity:0}}
@@ -283,7 +284,7 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
     <p>Eu me orgulho do homem que você é e do homem que você quer ser.</p>
     <p>E é por tudo isso que eu quero tanto te ver pai do nosso nenê. Imagino você segurando ele no colo, ensinando, protegendo, dizendo “vai lá, você consegue”. Essa criança vai ter muita sorte. Eu já tenho.</p>
     <p style="font:1.5rem var(--t);color:var(--ouro);margin-top:26px">Te amo hoje, nos dias de briga e em todos os outros.<br>Sua, sempre.<br>Raphaela</p>
-    <button id="mais" style="margin-top:20px">Tem mais uma coisa, Sr.</button>
+    <button id="mais" style="margin-top:20px">Quero te mostrar um sonho, Sr.</button>
   </div>
 </section>
 
@@ -618,13 +619,13 @@ const solta=(lista,x,y)=>lista.push({x:x+Math.random()*30,y:y+Math.random()*24,v
   ['abraco','Você não precisa ser forte o tempo todo. Comigo, pode descansar.'],
   ['soneca','Não tem um dia em que eu não queira dormir do seu lado.'],
   ['testa','Se eu pudesse escolher de novo, escolhia você. Com as brigas e tudo.'],
-  [null,'Na nossa estrada ainda falta um capacete.'],
-  [null,'Bem pequenininho. Vamos, meu amor?']];
+  [null,'Hoje a nossa estrada tem dois capacetes. E eu amo cada quilômetro.'],
+  [null,'Ainda não é agora. Mas um dia eu quero ver um bem pequenininho aqui, com você sendo o pai.']];
  const tela=$('#escuro'),cena=$('#cena');let i=0,t,musica=false;
  const voz=new Audio('voz.mp3');
  function mostrar(){
   clearTimeout(t);const [f,texto]=cenas[i];
-  const desenho=f?`<img src="fotos/${f}.jpg" alt="">`:`<svg viewBox="0 0 560 250" aria-label="Dois capacetes e um bem pequeno">${capacete(115,150,1.25,'#f3e6d6')}${capacete(290,155,1.15,'#ee8fa6')}${i===cenas.length-1?capacete(452,185,.6,'#f4c24f','nene'):''}<path d="M20 225H540" stroke="#f4c24f" stroke-width="4" stroke-dasharray="34 26"/></svg>`;
+  const desenho=f?`<img src="fotos/${f}.jpg" alt="">`:`<svg viewBox="0 0 560 250" aria-label="Dois capacetes e o contorno de um sonho">${capacete(115,150,1.25,'#f3e6d6')}${capacete(290,155,1.15,'#ee8fa6')}${i===cenas.length-1?capacete(452,185,.6,'#f4c24f','nene'):''}<path d="M20 225H540" stroke="#f4c24f" stroke-width="4" stroke-dasharray="34 26"/></svg>`;
   cena.style.animation='none';void cena.offsetWidth;cena.style.animation='';
   cena.innerHTML=desenho+`<p>${texto}</p>`;
   $('#toque').textContent=i<cenas.length-1?'Toque para continuar':'Toque para voltar';
