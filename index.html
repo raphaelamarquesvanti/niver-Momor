@@ -104,6 +104,19 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
 #aberto[hidden]{display:none}
 .vale{background:var(--bege);color:var(--noite);border:3px dashed var(--vinho);outline:8px solid var(--bege);border-radius:6px;padding:28px;margin:34px auto;max-width:460px}
 .vale p{margin:10px auto}
+/* o momento da carta */
+#escuro{position:fixed;inset:0;z-index:40;background:#0b0206;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 22px 30px;text-align:center;cursor:pointer;animation:surge 1.2s}
+#escuro[hidden]{display:none}
+#cena{display:flex;flex-direction:column;align-items:center;gap:22px;animation:surge 1.6s}
+#cena img{max-height:56svh;max-width:100%;border-radius:8px;box-shadow:0 0 70px #c2295a66;animation:perto 8s ease-out forwards}
+#cena p{font:clamp(1.35rem,5.4vw,2.2rem)/1.35 var(--t);margin:0;max-width:19em}
+#cena svg{width:min(92vw,560px);height:auto;color:var(--rosa)}
+#nene{animation:nasce 2s 2.2s both;transform-origin:452px 170px}
+#fechar{position:absolute;top:12px;right:12px;padding:10px 15px;background:#ffffff1c;color:var(--bege)}
+#toque{position:absolute;bottom:14px;left:0;right:0;margin:auto;font-size:.85rem;opacity:.5}
+@keyframes surge{from{opacity:0}}
+@keyframes perto{to{transform:scale(1.06)}}
+@keyframes nasce{from{opacity:0;transform:scale(.2)}}
 /* gatos e barra */
 .gato{position:absolute;width:52px;height:52px;padding:6px;background:none;border-radius:50%;z-index:5;opacity:.5;color:inherit}
 .gato svg{width:100%;height:100%;fill:currentColor}
@@ -270,6 +283,7 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
     <p>Eu me orgulho do homem que você é e do homem que você quer ser.</p>
     <p>E é por tudo isso que eu quero tanto te ver pai do nosso nenê. Imagino você segurando ele no colo, ensinando, protegendo, dizendo “vai lá, você consegue”. Essa criança vai ter muita sorte. Eu já tenho.</p>
     <p style="font:1.5rem var(--t);color:var(--ouro);margin-top:26px">Te amo hoje, nos dias de briga e em todos os outros.<br>Sua, sempre.<br>Raphaela</p>
+    <button id="mais" style="margin-top:20px">Tem mais uma coisa, Sr.</button>
   </div>
 </section>
 
@@ -288,6 +302,11 @@ main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
 </section>
 </main>
 
+<div id="escuro" role="dialog" aria-modal="true" aria-label="Mais uma coisa" hidden>
+  <button id="fechar" aria-label="Fechar">✕</button>
+  <div id="cena" aria-live="polite"></div>
+  <p id="toque">Toque para continuar</p>
+</div>
 <div id="aviso" role="status"></div>
 <nav id="barra" aria-label="Pistas"><div id="slots"></div><button id="dica">Dica</button><button id="som" aria-pressed="false">♪</button></nav>
 
@@ -587,6 +606,37 @@ const solta=(lista,x,y)=>lista.push({x:x+Math.random()*30,y:y+Math.random()*24,v
   function sombra(cx,rx){g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.ellipse(cx,chao+3,rx,rx*.05,0,0,7);g.fill()}
  }
  requestAnimationFrame(quadro);
+})();
+
+/* mais uma coisa: um filme curto depois da carta */
+(function(){
+ const capacete=(x,y,e,cor,id)=>`<g ${id?`id="${id}"`:''}><g transform="translate(${x} ${y}) scale(${e})" style="color:${cor}"><path fill="currentColor" d="M-70 20C-74-40-38-72 6-72c48 0 70 36 68 84-1 24-10 38-26 44H-30C-56 52-68 40-70 20z"/><path fill="#0b0206" d="M-62-6C-40-20 4-24 40-14c6 18 2 34-10 40H-50c-10-6-14-18-12-32z"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" d="M-42-52C-22-64 8-66 28-58"/></g></g>`;
+ const cenas=[
+  ['escritorio','Tudo começou com um bom dia.'],
+  ['voto','No dia do sim, você chorou. E eu soube que tinha escolhido certo.'],
+  ['crianca','Se eu pudesse, abraçava esse menino e contava o quanto ele ia ser amado.'],
+  ['abraco','Você não precisa ser forte o tempo todo. Comigo, pode descansar.'],
+  ['soneca','Não tem um dia em que eu não queira dormir do seu lado.'],
+  ['testa','Se eu pudesse escolher de novo, escolhia você. Com as brigas e tudo.'],
+  [null,'Na nossa estrada ainda falta um capacete.'],
+  [null,'Bem pequenininho. Vamos, meu amor?']];
+ const tela=$('#escuro'),cena=$('#cena');let i=0,t,musica=false;
+ const voz=new Audio('voz.mp3');
+ function mostrar(){
+  clearTimeout(t);const [f,texto]=cenas[i];
+  const desenho=f?`<img src="fotos/${f}.jpg" alt="">`:`<svg viewBox="0 0 560 250" aria-label="Dois capacetes e um bem pequeno">${capacete(115,150,1.25,'#f3e6d6')}${capacete(290,155,1.15,'#ee8fa6')}${i===cenas.length-1?capacete(452,185,.6,'#f4c24f','nene'):''}<path d="M20 225H540" stroke="#f4c24f" stroke-width="4" stroke-dasharray="34 26"/></svg>`;
+  cena.style.animation='none';void cena.offsetWidth;cena.style.animation='';
+  cena.innerHTML=desenho+`<p>${texto}</p>`;
+  $('#toque').textContent=i<cenas.length-1?'Toque para continuar':'Toque para voltar';
+  if(i<cenas.length-1)t=setTimeout(avancar,i===6?5000:7000);
+ }
+ function avancar(){if(i<cenas.length-1){i++;mostrar()}else fechar()}
+ function fechar(){clearTimeout(t);tela.hidden=true;voz.pause();if(musica&&tm)$('#som').click();musica=false;document.body.style.overflow='';$('#mais').focus()}
+ $('#mais').onclick=()=>{i=0;tela.hidden=false;document.body.style.overflow='hidden';mostrar();$('#fechar').focus();
+  /* se existir um áudio seu (voz.mp3), ele toca; se não, a musiquinha */
+  if(tm)$('#som').click();voz.currentTime=0;voz.play().catch(()=>{if(!tela.hidden&&!tm){musica=true;$('#som').click()}})};
+ tela.onclick=avancar;$('#fechar').onclick=e=>{e.stopPropagation();fechar()};
+ addEventListener('keydown',e=>{if(!tela.hidden&&e.key==='Escape')fechar()});
 })();
 </script>
 </body>
