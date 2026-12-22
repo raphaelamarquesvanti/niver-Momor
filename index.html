@@ -325,7 +325,12 @@ let tAviso; function avisar(t){const a=$('#aviso');a.textContent=t;a.classList.a
 
 /* gatos */
 const gatos=['Sirius','Draco','Orion','Jade','Zaya'], pedacos=['Seu presente','não cabe numa caixa:','eu te abraço,','te amo demais','e sou toda sua.'];
-let achados=new Set(); try{achados=new Set(JSON.parse(localStorage.getItem('gatos')||'[]'))}catch(e){}
+/* atualizou a página, começa do zero: capa, topo e gatos escondidos */
+history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);
+try{localStorage.removeItem('gatos')}catch(e){}
+let achados=new Set();
 function pintar(){
  $('#slots').innerHTML=gatos.map((n,i)=>`<span class="${achados.has(i)?'ok':''}">${icone}${n}</span>`).join('');
  $$('.gato').forEach(b=>b.classList.toggle('achado',achados.has(+b.dataset.g)));
@@ -335,7 +340,7 @@ function pintar(){
  $('#abrir').disabled=!!f; $('#dica').hidden=!f;
 }
 $$('.gato').forEach(b=>{const i=+b.dataset.g;b.innerHTML=icone;b.setAttribute('aria-label','Gato escondido');
- b.onclick=()=>{const novo=!achados.has(i);achados.add(i);try{localStorage.setItem('gatos',JSON.stringify([...achados]))}catch(e){}
+ b.onclick=()=>{const novo=!achados.has(i);achados.add(i);
  pintar();chuvaEm(b);avisar(novo?`${gatos[i]} apareceu! Pista: “${pedacos[i]}”`:`${gatos[i]} já está com você.`)}});
 $('#dica').onclick=()=>{const b=$$('.gato').find(b=>!achados.has(+b.dataset.g)&&b.offsetParent);if(!b){avisar('Acelere a moto para puxar o próximo capítulo. Tem gato lá na frente.');return}b.scrollIntoView({block:'center'});b.style.opacity=1;chuvaEm(b)};
 pintar();
