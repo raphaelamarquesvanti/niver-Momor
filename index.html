@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Feliz aniversário, Momor</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#57112a;--noite:#2b0815;--rosa:#ee8fa6;--blush:#f8d3da;--bege:#f3e6d6;--ouro:#f4c24f;
+--t:'Young Serif',Georgia,serif;--c:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noite);color:var(--bege);font:400 1.06rem/1.65 var(--c);overflow-x:hidden;padding-bottom:110px}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.6rem,11.5vw,5.5rem)}
+h2{font-size:clamp(2.1rem,8vw,3.8rem);margin-bottom:18px}
+h3{font-size:1.35rem}
+p{max-width:34em;margin-bottom:14px}
+img,video{display:block;max-width:100%}
+button{font:700 1rem var(--c);cursor:pointer;border:0;border-radius:99px;padding:14px 24px;background:var(--rosa);color:var(--noite)}
+button:focus-visible,.flip:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+button[disabled]{opacity:.55;cursor:default}
+section{position:relative;padding:90px 22px;overflow:hidden}
+.in{max-width:980px;margin:0 auto;position:relative}
+.claro{background:var(--bege);color:var(--noite)}
+.rosa{background:var(--blush);color:var(--noite)}
+.vinho{background:var(--vinho)}
+.claro h2,.rosa h2{color:var(--vinho)}
+.duas{display:grid;gap:34px;align-items:center}
+@media(min-width:760px){.duas{grid-template-columns:1fr 1fr}}
+.pola{background:#fffaf3;color:var(--vinho);padding:10px 10px 12px;box-shadow:0 18px 40px #0005;transform:rotate(var(--r,0deg));font:.95rem/1.35 var(--c);border-radius:3px}
+.pola img,.pola video{width:100%;border-radius:2px}
+.pola figcaption{padding-top:9px}
+/* capa */
+#capa{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:100px;background:radial-gradient(90% 60% at 50% 25%,#7d1c40,var(--noite))}
+.camada{position:absolute;pointer-events:none;will-change:transform}
+#c3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arco{left:50%;top:3svh;width:min(72vw,370px);height:42svh;margin-left:calc(min(72vw,370px)/-2);border-radius:999px 999px 12px 12px;overflow:hidden;border:6px solid var(--bege)}
+.arco img{width:100%;height:100%;object-fit:cover}
+#capa .in{z-index:2;width:100%;text-align:center;text-shadow:0 3px 22px #2b0815}
+#capa p{margin:14px auto 22px}
+/* sala */
+.chat{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 14px 34px #57112a22;margin-top:18px}
+.msg{padding:9px 14px;border-radius:16px 16px 16px 4px;background:var(--bege);align-self:flex-start;max-width:85%;animation:pop .3s}
+.msg.eu{align-self:flex-end;background:var(--rosa);border-radius:16px 16px 4px 16px}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;min-height:52px}
+#cafe{transition:transform .25s}
+#pacoca{height:260px;width:100%;cursor:grab;touch-action:pan-y}
+#depois[hidden]{display:none}
+/* vinte anos */
+.cartas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:30px 0}
+.flip{perspective:1000px;background:none;padding:0;border-radius:8px;color:inherit;text-align:left;font-weight:400}
+.flip>span{display:grid;transform-style:preserve-3d;transition:transform .7s}
+.flip .f,.flip .v{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.flip img{width:100%;height:100%;object-fit:cover}
+.flip .v{transform:rotateY(180deg);background:var(--ouro);color:var(--noite);padding:26px;display:flex;align-items:center;font:1.45rem/1.3 var(--t)}
+.flip.on>span{transform:rotateY(180deg)}
+.ficha{background:#fff;color:var(--noite);border-radius:14px;padding:24px;max-width:520px;position:relative}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:14px 0 20px}
+.ficha dt{font-weight:700;color:var(--vinho)}
+.carimbo{position:absolute;right:14px;bottom:14px;border:4px solid #b3123f;color:#b3123f;font:1.5rem var(--t);padding:6px 14px;border-radius:10px;transform:rotate(-12deg) scale(3);opacity:0;transition:.3s cubic-bezier(.2,1.6,.4,1)}
+.carimbo.on{opacity:.95;transform:rotate(-12deg) scale(1)}
+/* casa */
+.linha{list-style:none;border-left:3px dotted var(--vinho);margin:26px 0 40px;padding-left:22px}
+.linha li{margin-bottom:24px;position:relative;max-width:34em}
+.linha li:before{content:'♥';position:absolute;left:-32px;color:var(--vinho);background:var(--blush)}
+.nomes{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 30px}
+.nomes span{font:1.5rem var(--t);color:var(--vinho);border:2px solid var(--vinho);border-radius:99px;padding:4px 18px}
+/* carrossel 3d */
+#palco{height:440px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;margin-top:20px}
+#roda{position:absolute;left:50%;top:30px;width:230px;height:350px;margin-left:-115px;transform-style:preserve-3d}
+#roda figure{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#roda img{height:300px;object-fit:cover;pointer-events:none}
+.setas{display:flex;justify-content:center;gap:12px}
+.grade{columns:2;column-gap:14px;margin-top:34px}
+@media(min-width:760px){.grade{columns:3}}
+.grade .pola{break-inside:avoid;margin-bottom:16px}
+/* pazes */
+#trilho{position:relative;height:90px;margin:24px 0;max-width:520px}
+#trilho span{position:absolute;top:8px;font-size:58px;line-height:1;color:var(--rosa);transition:left .1s linear,right .1s linear}
+/* presente */
+#caixa{height:360px;width:100%;cursor:pointer;touch-action:pan-y}
+#frase{font:clamp(1.5rem,6vw,2.3rem)/1.35 var(--t);margin:20px auto;color:var(--ouro);min-height:2.7em}
+#aberto[hidden]{display:none}
+.vale{background:var(--bege);color:var(--noite);border:3px dashed var(--vinho);outline:8px solid var(--bege);border-radius:6px;padding:28px;margin:34px auto;max-width:460px}
+.vale p{margin:10px auto}
+/* gatos e barra */
+.gato{position:absolute;width:52px;height:52px;padding:6px;background:none;border-radius:50%;z-index:5;opacity:.5;color:inherit}
+.gato svg{width:100%;height:100%;fill:currentColor}
+.gato:hover,.gato:focus-visible{opacity:1}
+.gato.achado{opacity:1;background:var(--ouro);color:var(--noite)}
+#barra{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:auto;z-index:20;background:#fffaf3;color:var(--vinho);border-radius:22px;padding:8px 10px;box-shadow:0 8px 30px #0007;display:flex;align-items:center;gap:8px}
+#slots{display:flex;gap:4px;flex:1;justify-content:space-between}
+#slots span{font-size:.66rem;text-align:center;flex:1;opacity:.35}
+#slots svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
+#slots .ok{opacity:1;font-weight:700}
+#barra button{padding:8px 12px;font-size:.85rem}
+#aviso{position:fixed;left:16px;right:16px;bottom:96px;max-width:430px;margin:auto;background:var(--ouro);color:var(--noite);padding:14px 18px;border-radius:14px;z-index:21;text-align:center;box-shadow:0 8px 30px #0007;transition:.3s}
+#aviso:not(.on){opacity:0;transform:translateY(12px);pointer-events:none}
+.voa{position:fixed;z-index:30;pointer-events:none;color:var(--rosa);animation:voa 1.6s ease-out forwards}
+@keyframes voa{to{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="g" viewBox="0 0 64 64"><path d="M12 6l13 11c4.500-1.200 9.500-1.200 14 0L52 6c2 8 3 15 2 22 3 5 4 10 2 16-3 10-13 15-24 15S11 54 8 44c-2-6-1-11 2-16-1-7 0-14 2-22zm11 29a3.500 4.500 0 100 .1zm18 0a3.500 4.500 0 100 .1zM29 44l3 3 3-3z" fill-rule="evenodd"/></symbol></svg>
+
+<main>
+<section id="capa">
+  <canvas id="c3d" aria-hidden="true"></canvas>
+  <div class="camada arco" data-v="-.18"><img src="fotos/retrato.jpg" alt="Nós dois de branco no dia do casamento"></div>
+  <div class="in">
+    <h1>Feliz aniversário, Momor</h1>
+    <p>Chefe, marquei uma reunião. Pauta única: o quanto eu te amo. E dessa vez não vale recusar, como você recusava o café.</p>
+    <button id="entrar">Aceitar reunião</button>
+  </div>
+</section>
+
+<section id="sala" class="claro">
+  <div class="in">
+    <h2>Tudo começou numa sala de reunião</h2>
+    <div class="duas">
+      <div>
+        <p>Você estava em pé, com as mangas da camisa levantadas. Eu olhei uma vez e pronto: me apaixonei ali mesmo, no instante.</p>
+        <p>Depois vieram os bons dias quando você chegava, e aquele olhar cheio de carinho quando passava por mim. Só o café que você nunca aceitava.</p>
+        <div class="chat" id="chat" aria-live="polite"><div class="msg">Chat do trabalho. Sua vez, chefe.</div></div>
+        <div class="acoes"><button id="bomdia">Dar bom dia</button><button id="cafe" hidden>Aceitar o café</button></div>
+      </div>
+      <figure class="pola" style="--r:2deg"><img src="fotos/escritorio.jpg" alt="Você no escritório, de camisa branca, recostado na cadeira"><figcaption>O chefe, fingindo que não estava reparando em ninguém.</figcaption></figure>
+    </div>
+    <canvas id="pacoca" aria-label="Uma paçoca em 3D girando" role="img"></canvas>
+    <div id="depois" hidden>
+      <h3>Uma paçoca. 🫠</h3>
+      <p>Você brincou comigo com uma paçoca, e foi ali que eu entendi: tinha interesse.</p>
+      <div class="duas">
+        <figure class="pola" style="--r:-2deg"><video src="videos/escritorio.mp4" poster="videos/escritorio.jpg" controls playsinline preload="none"></video><figcaption>Produtividade nota dez.</figcaption></figure>
+        <figure class="pola" style="--r:2deg"><img src="fotos/headset.jpg" alt="Você de fone no trabalho olhando para a minha câmera" loading="lazy"><figcaption>“Isso é horário de selfie?”</figcaption></figure>
+        <figure class="pola" style="--r:-1deg"><img src="fotos/batata.jpg" alt="Você comendo batata frita na mesa do escritório" loading="lazy"><figcaption>Liderança pelo exemplo.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <button class="gato" data-g="0" style="right:6px;top:30px"></button>
+</section>
+
+<section id="anos" class="vinho">
+  <div class="in">
+    <h2>Vinte anos de diferença</h2>
+    <p>Toque nas fotos. Fiz uma investigação sobre o que você andava aprontando antes de eu existir.</p>
+    <div class="cartas">
+      <button class="flip"><span><span class="f"><img src="fotos/crianca.jpg" alt="Você criança, de camiseta branca" loading="lazy"></span><span class="v">Essa carinha já existia. Eu ainda não era nem um plano.</span></span></button>
+      <button class="flip"><span><span class="f"><img src="fotos/bone.jpg" alt="Você novinho de boné azul, lambendo o chantilly da faca" loading="lazy"></span><span class="v">Já levava bolo muito a sério. Eu ainda estava na fila para nascer.</span></span></button>
+      <button class="flip"><span><span class="f"><img src="fotos/racionais.jpg" alt="Você adolescente, de touca e regata dos Racionais" loading="lazy"></span><span class="v">O estilo veio antes de mim. Ainda bem que o juízo esperou eu chegar.</span></span></button>
+    </div>
+    <div class="ficha">
+      <h3>Avaliação de desempenho do marido</h3>
+      <dl><dt>Experiência</dt><dd>vinte anos à minha frente</dd><dt>Soneca</dt><dd>excede as expectativas</dd><dt>Abraço</dt><dd>o melhor da empresa</dd><dt>Teimosia</dt><dd>empatamos</dd><dt>Me apoiar</dt><dd>nunca faltou um dia</dd></dl>
+      <button id="aprovar">Aprovar o chefe</button>
+      <div class="carimbo" id="carimbo">Promovido a amor da vida</div>
+    </div>
+    <figure class="pola" style="--r:2deg;max-width:340px;margin-top:34px"><img src="fotos/soneca.jpg" alt="Você dormindo abraçado no travesseiro" loading="lazy"><figcaption>Prova da nota em soneca.</figcaption></figure>
+  </div>
+  <button class="gato" data-g="1" style="right:8px;bottom:120px"></button>
+</section>
+
+<section id="casa" class="rosa">
+  <div class="in">
+    <h2>E aí virou casa</h2>
+    <ol class="linha">
+      <li><h3>Um mês num Airbnb</h3>Ensaio geral da vida a dois.</li>
+      <li><h3>A casa que pegamos sem visitar</h3>Coragem ou loucura? Ali a nossa vida começou, e eu amei cada segundo.</li>
+      <li><h3>Cinco gatos, um de cada vez</h3>Quando vimos, éramos uma família grande.</li>
+      <li><h3>Um ano de casados</h3>E não teve um dia em que eu não quisesse dormir do seu lado.</li>
+    </ol>
+    <div class="nomes"><span>Sirius</span><span>Draco</span><span>Orion</span><span>Jade</span><span>Zaya</span></div>
+    <p>Eles se esconderam pelo site, cada um guardando um pedaço do seu presente. Ache os cinco.</p>
+    <div class="duas">
+      <figure class="pola" style="--r:-2deg"><img src="fotos/gato.jpg" alt="Eu dormindo com um gato ocupando a foto" loading="lazy"><figcaption>A dona da foto claramente não sou eu.</figcaption></figure>
+      <figure class="pola" style="--r:2deg"><video src="videos/espelho.mp4" poster="videos/espelho.jpg" controls playsinline preload="none"></video><figcaption>Eu posando sozinha, até você aparecer. Que sorte a minha.</figcaption></figure>
+    </div>
+  </div>
+  <button class="gato" data-g="2" style="left:4px;top:40%"></button>
+</section>
+
+<section id="estrada">
+  <div class="in">
+    <h2>Na garupa, eu vou para qualquer lugar</h2>
+    <p>Arraste para girar.</p>
+    <div id="palco"><div id="roda"></div></div>
+    <div class="setas"><button id="ant" aria-label="Foto anterior">‹</button><button id="prox" aria-label="Próxima foto">›</button></div>
+    <div class="duas" style="margin-top:40px">
+      <figure class="pola" style="--r:-2deg"><video src="videos/moto.mp4" poster="videos/moto.jpg" controls playsinline preload="none"></video><figcaption>Meu piloto favorito.</figcaption></figure>
+      <figure class="pola" style="--r:2deg"><img src="fotos/beijomoto.jpg" alt="Nós dois nos beijando no mirante, com os capacetes no chão" loading="lazy"><figcaption>Dois capacetes, um rumo.</figcaption></figure>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+  <button class="gato" data-g="3" style="right:6px;top:36px"></button>
+</section>
+
+<section id="pazes" class="vinho">
+  <div class="in">
+    <h2>A gente briga. E se escolhe.</h2>
+    <p>Não tivemos tempo de nos conhecer antes, então fomos nos conhecendo já de mãos dadas. Teve vez que a imatura fui eu. Teve vez que foi você.</p>
+    <p>Mesmo assim, o seu amor é o mais sincero que eu já senti. Segure o botão até a gente fazer as pazes.</p>
+    <div id="trilho" aria-hidden="true"><span id="h1" style="left:0">♥</span><span id="h2" style="right:0">♥</span></div>
+    <button id="segurar">Segurar para fazer as pazes</button>
+    <p id="feito" aria-live="polite" style="margin-top:16px"></p>
+  </div>
+  <button class="gato" data-g="4" style="right:10px;bottom:30px"></button>
+</section>
+
+<section id="sim" class="claro">
+  <div class="in">
+    <h2>O dia do sim</h2>
+    <p>Você chorou lendo os votos. Eu guardei esse momento no lugar mais bonito que tenho.</p>
+    <figure class="pola"><video src="videos/votos.mp4" poster="videos/votos.jpg" controls playsinline preload="none"></video><figcaption>Nossos votos. Aperte o play e respire fundo.</figcaption></figure>
+    <div class="grade">
+      <figure class="pola"><img src="fotos/voto.jpg" alt="Você emocionado durante os votos" loading="lazy"></figure>
+      <figure class="pola"><img src="fotos/testa.jpg" alt="Nós dois de testa encostada" loading="lazy"></figure>
+      <figure class="pola"><img src="fotos/risos.jpg" alt="Nós dois rindo um para o outro" loading="lazy"></figure>
+      <figure class="pola"><img src="fotos/abraco.jpg" alt="Um abraço apertado na festa" loading="lazy"></figure>
+      <figure class="pola"><img src="fotos/bolo.jpg" alt="Nós dois fazendo careta atrás do bolo" loading="lazy"></figure>
+      <figure class="pola"><img src="fotos/sorriso.jpg" alt="Seu sorriso no casamento" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="carta" class="vinho">
+  <div class="in" style="max-width:640px">
+    <h2>Agora é sério, meu amor</h2>
+    <p>Existe em você uma força que talvez nem você enxergue inteira. Eu enxergo. Vejo quando você segue, quando cuida, quando fica.</p>
+    <p>Conheço a sua bondade. Sinto o seu amor por mim, pela nossa família e pela minha família, e ele aparece nas coisas pequenas, mesmo quando você não diz nada.</p>
+    <p>Você me incentivou a começar uma segunda faculdade. Em tudo que eu invento de fazer, vem você: “vai lá, você consegue”. Eu nunca vou esquecer desse apoio.</p>
+    <p>Eu me orgulho do homem que você é e do homem que você quer ser.</p>
+    <p>E é por tudo isso que eu quero tanto te ver pai do nosso nenê. Imagino você segurando ele no colo, ensinando, protegendo, dizendo “vai lá, você consegue”. Essa criança vai ter muita sorte. Eu já tenho.</p>
+    <p style="font:1.5rem var(--t);color:var(--ouro);margin-top:26px">Te amo hoje, nos dias de briga e em todos os outros.<br>Sua, sempre.<br>Raphaela</p>
+  </div>
+</section>
+
+<section id="presente" style="text-align:center">
+  <div class="in">
+    <h2>Seu presente</h2>
+    <p id="status" style="margin:0 auto" aria-live="polite"></p>
+    <div id="frase"></div>
+    <canvas id="caixa" aria-hidden="true"></canvas>
+    <button id="abrir" disabled>Abrir o presente</button>
+    <div id="aberto" hidden>
+      <div class="vale"><h3>Vale uma Raphaela inteira</h3><p>Com beijo, colo, café (agora você aceita) e todo o meu amor. Sem data de validade, sem devolução e intransferível.</p><p><strong>Pode resgatar agora.</strong></p></div>
+      <figure class="pola" style="--r:-2deg;max-width:420px;margin:0 auto"><img src="fotos/beijinho.jpg" alt="Você beijando meu rosto enquanto faço bico para a foto"><figcaption>O presente, devidamente embrulhado em amor.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="aviso" role="status"></div>
+<nav id="barra" aria-label="Pistas"><div id="slots"></div><button id="dica">Dica</button><button id="som" aria-pressed="false">♪</button></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icone='<svg aria-hidden="true"><use href="#g"/></svg>';
+
+function chuva(x,y,n=18){ if(calmo)return; for(let i=0;i<n;i++){const s=document.createElement('span');s.className='voa';s.textContent='♥';
+ s.style.cssText=`left:${x}px;top:${y}px;font-size:${14+Math.random()*24}px;--x:${(Math.random()-.5)*280}px;--y:${-60-Math.random()*240}px;color:${['#ee8fa6','#f4c24f','#c2295a'][i%3]}`;
+ document.body.append(s);setTimeout(()=>s.remove(),1700);} }
+const chuvaEm=el=>{const r=el.getBoundingClientRect();chuva(r.left+r.width/2,r.top+r.height/2)};
+let tAviso; function avisar(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>a.classList.remove('on'),3800)}
+
+/* gatos */
+const gatos=['Sirius','Draco','Orion','Jade','Zaya'], pedacos=['O seu presente','não cabe numa caixa:','ele te abraça,','te ama demais','e sou eu.'];
+let achados=new Set(); try{achados=new Set(JSON.parse(localStorage.getItem('gatos')||'[]'))}catch(e){}
+function pintar(){
+ $('#slots').innerHTML=gatos.map((n,i)=>`<span class="${achados.has(i)?'ok':''}">${icone}${n}</span>`).join('');
+ $$('.gato').forEach(b=>b.classList.toggle('achado',achados.has(+b.dataset.g)));
+ const f=5-achados.size;
+ $('#frase').textContent=pedacos.map((p,i)=>achados.has(i)?p:'…').join(' ');
+ $('#status').textContent=f?`A caixa está trancada. Falta achar ${f} ${f>1?'gatos':'gato'}.`:'Os cinco estão aqui. Pode abrir.';
+ $('#abrir').disabled=!!f; $('#dica').hidden=!f;
+}
+$$('.gato').forEach(b=>{const i=+b.dataset.g;b.innerHTML=icone;b.setAttribute('aria-label','Gato escondido');
+ b.onclick=()=>{const novo=!achados.has(i);achados.add(i);try{localStorage.setItem('gatos',JSON.stringify([...achados]))}catch(e){}
+ pintar();chuvaEm(b);avisar(novo?`${gatos[i]} apareceu! Pista: “${pedacos[i]}”`:`${gatos[i]} já está com você.`)}});
+$('#dica').onclick=()=>{const b=$$('.gato').find(b=>!achados.has(+b.dataset.g));if(!b)return;b.scrollIntoView({block:'center'});b.style.opacity=1;chuvaEm(b)};
+pintar();
+
+/* sala */
+$('#entrar').onclick=e=>{chuvaEm(e.target);$('#sala').scrollIntoView()};
+function falar(t,eu){const d=document.createElement('div');d.className='msg'+(eu?' eu':'');d.textContent=t;$('#chat').append(d)}
+let dias=0,fugas=0;
+$('#bomdia').onclick=()=>{dias++;
+ if(dias==1){falar('Bom dia, chefe 🙂',1);setTimeout(()=>falar('Bom dia. (olhar demorado)'),500)}
+ else if(dias==2){falar('Bom dia! Quer tomar um café?',1);setTimeout(()=>{falar('Hoje não vai dar.');$('#cafe').hidden=false;$('#bomdia').hidden=true},600)}};
+const cafe=$('#cafe');
+function fugir(){cafe.style.transform=`translate(${[60,10,90,0][fugas%4]}px,${[-46,34,8,0][fugas%4]}px)`;fugas++}
+cafe.onpointerenter=()=>{if(fugas<3)fugir()};
+cafe.onclick=()=>{ if(fugas<4){fugir();avisar('Ele nunca aceitava o café. Tente de novo.');return}
+ cafe.hidden=true;falar('…te mandei uma paçoca.');falar('UMA PAÇOCA?? 🫠',1);$('#depois').hidden=false;chuvaEm($('#pacoca'))};
+
+/* vinte anos */
+$$('.flip').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('on'))});
+$('#aprovar').onclick=e=>{$('#carimbo').classList.add('on');chuvaEm(e.target)};
+
+/* carrossel */
+const fotos=[['teleferico','Nas alturas com você'],['noite','Cara de modelo, os dois'],['cabine','Frio lá fora, quentinho aqui'],['mirante','Bico e pose'],['moto','Vento, estrada e nós'],['neblina','O mundo sumiu na neblina'],['praia','Sol, sal e você']];
+const roda=$('#roda'),passo=360/fotos.length,raio=330;let ang=0;
+roda.innerHTML=fotos.map(([f,t],i)=>`<figure class="pola" style="transform:rotateY(${i*passo}deg) translateZ(${raio}px)"><img src="fotos/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const girar=()=>roda.style.transform=`translateZ(${-raio}px) rotateY(${ang}deg)`;girar();
+let x0=null;const palco=$('#palco');
+palco.onpointerdown=e=>{x0=e.clientX;palco.setPointerCapture(e.pointerId)};
+palco.onpointermove=e=>{if(x0===null)return;ang+=(e.clientX-x0)*.4;x0=e.clientX;girar()};
+palco.onpointerup=palco.onpointercancel=()=>{x0=null;ang=Math.round(ang/passo)*passo;roda.style.transition='transform .4s';girar();setTimeout(()=>roda.style.transition='',400)};
+const andar=d=>{ang+=d*passo;roda.style.transition='transform .6s';girar()};
+$('#ant').onclick=()=>andar(1);$('#prox').onclick=()=>andar(-1);
+$('#grade').innerHTML=[['quase','Quase…'],['carro','…e foi'],['bico','Sincronia de bico'],['olhos','Flagrados'],['guardasol','“Vem cá”'],['careta','Ele ama foto'],['bar','Beijo roubado']]
+ .map(([f,t])=>`<figure class="pola"><img src="fotos/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+
+/* pazes */
+let p=0,seg=null;const bs=$('#segurar');
+function mover(){const w=$('#trilho').clientWidth/2-30;$('#h1').style.left=p*w+'px';$('#h2').style.right=p*w+'px'}
+function parar(){clearInterval(seg);seg=null}
+function comecar(){if(seg)return;seg=setInterval(()=>{p=Math.min(1,p+.025);mover();if(p===1){parar();chuvaEm($('#trilho'));$('#feito').textContent='Pazes feitas. Como sempre: a gente volta um para o outro.'}},40)}
+bs.onpointerdown=comecar;bs.onpointerup=bs.onpointerleave=bs.onpointercancel=parar;bs.oncontextmenu=e=>e.preventDefault();
+bs.style.cssText='touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none';
+bs.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();comecar()}};bs.onkeyup=parar;
+
+/* música: melodia original tocada pelo próprio navegador */
+let ac,tm,n=0;const notas=[392,494,587,740,659,587,494,587,330,392,494,659,587,494,440,494];
+$('#som').onclick=e=>{const b=e.target;if(tm){clearInterval(tm);tm=null;b.setAttribute('aria-pressed','false');b.textContent='♪';return}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ tm=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=notas[n++%notas.length];
+ g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.4)},420);
+ b.setAttribute('aria-pressed','true');b.textContent='❚❚'};
+$$('video').forEach(v=>v.addEventListener('play',()=>{if(tm)$('#som').click();$$('video').forEach(o=>o!==v&&o.pause())}));
+
+/* camadas na rolagem */
+addEventListener('scroll',()=>{if(!calmo)$$('[data-v]').forEach(el=>el.style.transform=`translateY(${scrollY*el.dataset.v}px)`)},{passive:true});
+
+/* 3D */
+let aberto=false,abrindo=0;
+$('#abrir').onclick=()=>{aberto=true;$('#aberto').hidden=false;$('#abrir').hidden=true;chuva(innerWidth/2,innerHeight*.7,50);setTimeout(()=>$('#aberto').scrollIntoView({block:'start'}),1200)};
+$('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco gatos.');else if(!aberto)$('#abrir').click()};
+(function(){
+ if(!window.THREE)return;
+ const cenas=[];
+ function cena(cv,z){let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,1,.1,100);c.position.z=z;
+  s.add(new THREE.HemisphereLight(0xfff3e6,0x57112a,.95));const l=new THREE.DirectionalLight(0xffffff,.6);l.position.set(3,4,5);s.add(l);
+  const o={r,s,c,cv,v:false,f:()=>{}};new IntersectionObserver(e=>o.v=e[0].isIntersecting).observe(cv);cenas.push(o);return o}
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
+ /* corações flutuando na capa */
+ const a=cena($('#c3d'),12);
+ if(a){const h=new THREE.Shape();h.moveTo(0,-.9);h.bezierCurveTo(-1.5,.1,-.9,1.2,0,.45);h.bezierCurveTo(.9,1.2,1.5,.1,0,-.9);
+  const g=new THREE.ExtrudeGeometry(h,{depth:.3,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:4});g.center();
+  const cs=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(g,mat([0xee8fa6,0xf4c24f,0xc2295a][i%3]));m.position.set((i%2?1:-1)*(2+Math.random()*3),Math.random()*12-6,Math.random()*-5);m.scale.setScalar(.2+Math.random()*.35);a.s.add(m);cs.push(m)}
+  a.f=t=>cs.forEach((m,i)=>{m.rotation.y=t*.6+i;m.position.y=((m.position.y+6+.008)%12)-6})}
+ /* paçoca */
+ const b=cena($('#pacoca'),7);
+ if(b){const g=new THREE.CylinderGeometry(1.15,1.15,1.7,64,24),p=g.attributes.position,cor=[],c=new THREE.Color();
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.025*Math.sin(x*23+y*31)*Math.cos(z*29-y*17);p.setXYZ(i,x*k,y*k,z*k);
+   c.setHSL(.085,.55,.47+.13*Math.abs(Math.sin(x*41+z*37+y*53)));cor.push(c.r,c.g,c.b)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(cor,3));g.computeVertexNormals();
+  const gr=new THREE.Group(),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));gr.add(m);
+  const far=new THREE.BoxGeometry(.09,.09,.09);for(let i=0;i<60;i++){const f=new THREE.Mesh(far,mat(0xc99249)),an=Math.random()*6.28,d=1.4+Math.random()*1.1;f.position.set(Math.cos(an)*d,-1+Math.random()*.25,Math.sin(an)*d);f.rotation.set(i,i*2,i*3);gr.add(f)}
+  gr.rotation.x=.35;b.s.add(gr);let ex=0,gx=null,vel=.008;
+  b.cv.onpointerdown=e=>gx=e.clientX;addEventListener('pointerup',()=>gx=null);
+  b.cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.004;gx=e.clientX}};
+  b.f=()=>{ex+=vel;vel+=(.008-vel)*.03;m.rotation.y=ex}}
+ /* caixa de presente */
+ const d=cena($('#caixa'),9);
+ if(d){const gr=new THREE.Group(),vm=mat(0xc2295a),om=mat(0xf4c24f),bx=(w,h,z,m,y=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,z),m);o.position.y=y;return o};
+  gr.add(bx(2.4,1.9,2.4,vm),bx(.4,1.92,2.44,om),bx(2.44,1.92,.4,om));
+  const tp=new THREE.Group();tp.add(bx(2.7,.45,2.7,vm),bx(.42,.47,2.74,om),bx(2.74,.47,.42,om));
+  [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,12,32),om);l.position.set(s*.4,.55,0);l.rotation.z=s*-.5;tp.add(l)});
+  tp.position.y=1.15;gr.add(tp);gr.position.y=-.7;d.s.add(gr);
+  d.f=t=>{gr.rotation.y=t*.5;if(aberto){abrindo=Math.min(1,abrindo+.015);tp.position.y=1.15+abrindo*2.2;tp.rotation.z=abrindo*.7;tp.position.x=abrindo*1.4}else tp.position.y=1.15+Math.abs(Math.sin(t*2))*.07}}
+ function loop(ms){const t=calmo?0:ms/1000;cenas.forEach(o=>{if(!o.v)return;const w=o.cv.clientWidth,h=o.cv.clientHeight;
+  if(o.w!==w||o.h!==h){o.w=w;o.h=h;o.r.setSize(w,h,false);o.c.aspect=w/h;o.c.updateProjectionMatrix()}
+  o.f(t);o.r.render(o.s,o.c)});requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
