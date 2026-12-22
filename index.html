@@ -398,13 +398,20 @@ $('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco
  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
  /* paçoca */
  const b=cena($('#pacoca'),7);
- if(b){const g=new THREE.CylinderGeometry(1.15,1.15,1.7,64,24),p=g.attributes.position,cor=[],c=new THREE.Color();
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.025*Math.sin(x*23+y*31)*Math.cos(z*29-y*17);p.setXYZ(i,x*k,y*k,z*k);
-   c.setHSL(.085,.55,.47+.13*Math.abs(Math.sin(x*41+z*37+y*53)));cor.push(c.r,c.g,c.b)}
-  g.setAttribute('color',new THREE.Float32BufferAttribute(cor,3));g.computeVertexNormals();
-  const gr=new THREE.Group(),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));gr.add(m);
-  const far=new THREE.BoxGeometry(.09,.09,.09);for(let i=0;i<60;i++){const f=new THREE.Mesh(far,mat(0xc99249)),an=Math.random()*6.28,d=1.4+Math.random()*1.1;f.position.set(Math.cos(an)*d,-1+Math.random()*.25,Math.sin(an)*d);f.rotation.set(i,i*2,i*3);gr.add(f)}
-  gr.rotation.x=.35;b.s.add(gr);let ex=0,gx=null,vel=.008;
+ if(b){
+  /* grãos de amendoim pintados numa textura */
+  const tc=document.createElement('canvas');tc.width=tc.height=512;const x=tc.getContext('2d');
+  x.fillStyle='#d3a368';x.fillRect(0,0,512,512);
+  [[9000,['#e8c28c','#b98449','#f0d3a4','#c69255'],1,3],[500,['#8f5a2b','#a96f38','#f6e0b8'],3,7]].forEach(([n,cores,r0,r1])=>{for(let i=0;i<n;i++){x.fillStyle=cores[i%cores.length];x.beginPath();x.arc(Math.random()*512,Math.random()*512,r0+Math.random()*(r1-r0),0,7);x.fill()}});
+  const tex=new THREE.CanvasTexture(tc),pm=new THREE.MeshStandardMaterial({map:tex,emissive:0x241606,roughness:1}),lado=pm.clone();lado.map=tex.clone();lado.map.wrapS=THREE.RepeatWrapping;lado.map.repeat.set(5,1);lado.map.needsUpdate=true;
+  const g=new THREE.CylinderGeometry(1.15,1.15,1.45,96,20),p=g.attributes.position;
+  /* irregularidade calculada pela posição, para a tampa continuar colada na lateral */
+  const ru=(a,b,c)=>Math.sin(a*7.1+b*3.3)*Math.sin(b*9.7+c*5.9)*Math.sin(c*8.3+a*4.7);
+  for(let i=0;i<p.count;i++){let X=p.getX(i),Y=p.getY(i),Z=p.getZ(i);const borda=Math.max(0,Math.abs(Y)-.6)/.125,k=1+.012*ru(X,Y,Z)+.008*ru(X*4,Y*4,Z*4)-.045*borda*(Math.hypot(X,Z)>1.1?1:0);p.setXYZ(i,X*k,Y+.02*ru(Z*2,X*2,Y),Z*k)}
+  g.computeVertexNormals();
+  const gr=new THREE.Group(),m=new THREE.Mesh(g,[lado,pm,pm]);gr.add(m);
+  const far=new THREE.DodecahedronGeometry(.09,0);for(let i=0;i<70;i++){const f=new THREE.Mesh(far,pm),an=Math.random()*6.28,d=1.3+Math.random()*Math.random()*1.3;f.position.set(Math.cos(an)*d,-.74+Math.random()*.06,Math.sin(an)*d);f.scale.set(.3+Math.random()*1.2,.3+Math.random()*.6,.3+Math.random());f.rotation.set(i,i*2,i*3);gr.add(f)}
+  gr.rotation.x=.42;b.s.add(gr);let ex=0,gx=null,vel=.008;
   b.cv.onpointerdown=e=>gx=e.clientX;addEventListener('pointerup',()=>gx=null);
   b.cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.004;gx=e.clientX}};
   b.f=()=>{ex+=vel;vel+=(.008-vel)*.03;m.rotation.y=ex}}
