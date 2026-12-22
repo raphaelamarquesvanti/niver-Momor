@@ -33,13 +33,19 @@ section{position:relative;padding:90px 22px;overflow:hidden}
 .pola img,.pola video{width:100%;border-radius:2px}
 .pola figcaption{padding-top:9px}
 /* capa */
-#capa{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:100px;background:radial-gradient(90% 60% at 50% 25%,#7d1c40,var(--noite))}
-.camada{position:absolute;pointer-events:none;will-change:transform}
+#capa{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:20px 20px 28px;background:radial-gradient(90% 60% at 50% 25%,#7d1c40,var(--noite))}
+.camada{pointer-events:none}
 #c3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.arco{left:50%;top:3svh;width:min(72vw,370px);height:42svh;margin-left:calc(min(72vw,370px)/-2);border-radius:999px 999px 12px 12px;overflow:hidden;border:6px solid var(--bege)}
-.arco img{width:100%;height:100%;object-fit:cover}
+.arco{position:relative;height:min(46svh,480px);aspect-ratio:3/4;max-width:84vw;border-radius:999px 999px 12px 12px;overflow:hidden;border:6px solid var(--bege);flex:none}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 #capa .in{z-index:2;width:100%;text-align:center;text-shadow:0 3px 22px #2b0815}
-#capa p{margin:14px auto 22px}
+#capa h1{font-size:clamp(2.4rem,min(11vw,9svh),5rem)}
+#capa p{margin:12px auto 18px}
+body:not(.dentro) main>section:not(#capa),body:not(.dentro) #barra{display:none}
+body:not(.dentro){padding-bottom:0}
+body.dentro #capa{display:none}
+body.dentro main{animation:abre .6s}
+@keyframes abre{from{opacity:0}}
 /* sala */
 .chat{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 14px 34px #57112a22;margin-top:18px}
 .msg{padding:9px 14px;border-radius:16px 16px 16px 4px;background:var(--bege);align-self:flex-start;max-width:85%;animation:pop .3s}
@@ -110,7 +116,7 @@ section{position:relative;padding:90px 22px;overflow:hidden}
 <main>
 <section id="capa">
   <canvas id="c3d" aria-hidden="true"></canvas>
-  <div class="camada arco" data-v="-.18"><img src="fotos/retrato.jpg" alt="Nós dois de branco no dia do casamento"></div>
+  <div class="camada arco"><img src="fotos/retrato.jpg" alt="Nós dois de branco no dia do casamento"></div>
   <div class="in">
     <h1>Feliz aniversário, Momor</h1>
     <p>Chefe, marquei uma reunião. Pauta única: o quanto eu te amo. E dessa vez não vale recusar, como você recusava o café.</p>
@@ -286,7 +292,9 @@ $('#dica').onclick=()=>{const b=$$('.gato').find(b=>!achados.has(+b.dataset.g));
 pintar();
 
 /* sala */
-$('#entrar').onclick=e=>{chuvaEm(e.target);$('#sala').scrollIntoView()};
+$('#entrar').onclick=e=>{chuvaEm(e.target);location.hash='historia'};
+function pagina(){document.body.classList.toggle('dentro',location.hash==='#historia');scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',pagina);pagina();
 function falar(t,eu){const d=document.createElement('div');d.className='msg'+(eu?' eu':'');d.textContent=t;$('#chat').append(d)}
 let dias=0,fugas=0;
 $('#bomdia').onclick=()=>{dias++;
@@ -333,9 +341,6 @@ $('#som').onclick=e=>{const b=e.target;if(tm){clearInterval(tm);tm=null;b.setAtt
  g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.4)},420);
  b.setAttribute('aria-pressed','true');b.textContent='❚❚'};
 $$('video').forEach(v=>v.addEventListener('play',()=>{if(tm)$('#som').click();$$('video').forEach(o=>o!==v&&o.pause())}));
-
-/* camadas na rolagem */
-addEventListener('scroll',()=>{if(!calmo)$$('[data-v]').forEach(el=>el.style.transform=`translateY(${scrollY*el.dataset.v}px)`)},{passive:true});
 
 /* 3D */
 let aberto=false,abrindo=0;
