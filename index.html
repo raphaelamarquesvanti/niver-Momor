@@ -33,19 +33,31 @@ section{position:relative;padding:90px 22px;overflow:hidden}
 .pola img,.pola video{width:100%;border-radius:2px}
 .pola figcaption{padding-top:9px}
 /* capa */
-#capa{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:20px 20px 28px;background:radial-gradient(90% 60% at 50% 25%,#7d1c40,var(--noite))}
-.camada{pointer-events:none}
-#c3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.arco{position:relative;height:min(46svh,480px);aspect-ratio:3/4;max-width:84vw;border-radius:999px 999px 12px 12px;overflow:hidden;border:6px solid var(--bege);flex:none}
-.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-#capa .in{z-index:2;width:100%;text-align:center;text-shadow:0 3px 22px #2b0815}
-#capa h1{font-size:clamp(2.4rem,min(11vw,9svh),5rem)}
-#capa p{margin:12px auto 18px}
+#capa{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:26px 14px 18px;background:radial-gradient(70% 45% at 50% 62%,#8d1f49,transparent),linear-gradient(var(--noite),#14030a)}
+#capa .in{z-index:2;width:100%;text-align:center}
+#capa h1{font-size:clamp(2.5rem,min(11.5vw,10svh),6rem);text-shadow:0 0 18px #ee8fa6aa,0 0 60px #c2295a}
+#capa p{margin:12px auto 0}
+#garagem{width:100%;max-width:900px;margin:0 auto;text-align:center;position:relative}
+#moto{display:block;width:min(100%,80svh);aspect-ratio:3/2;margin:8px auto 14px;border-radius:14px;border:3px solid var(--rosa);box-shadow:0 0 50px #c2295a99,0 24px 60px #000a;touch-action:pan-y;background:var(--vinho)}
+#painel{display:flex;flex-direction:column;align-items:center;gap:10px}
+#painel p{margin:0;color:var(--bege);font-size:.95rem}
+#giro{width:min(280px,80%);height:12px;border-radius:9px;background:#ffffff22;overflow:hidden}
+#giro i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--rosa),var(--ouro),#ff4d2e)}
+#acelerar{font-size:1.2rem;padding:18px 34px;background:var(--ouro);box-shadow:0 0 0 6px #f4c24f33,0 0 34px #f4c24f88;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#acelerar:active{transform:scale(.96)}
+main>#garagem{padding:30px 14px 46px;max-width:none;background:linear-gradient(var(--noite),#14030a)}
+#vento{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:repeating-linear-gradient(180deg,transparent 0 23px,#f3e6d655 23px 25px,transparent 25px 61px);-webkit-mask:linear-gradient(90deg,#000,transparent 30% 70%,#000);mask:linear-gradient(90deg,#000,transparent 30% 70%,#000)}
 body:not(.dentro) main>section:not(#capa),body:not(.dentro) #barra{display:none}
 body:not(.dentro){padding-bottom:0}
-body.dentro #capa{display:none}
-body.dentro main{animation:abre .6s}
-@keyframes abre{from{opacity:0}}
+body.dentro #capa,body.dentro main>section:not(.puxado){display:none}
+main>section.chega{animation:chega .8s cubic-bezier(.2,.9,.2,1)}
+@keyframes chega{from{transform:translateX(105%) skewX(-8deg)}}
+/* filme que anda com a rolagem */
+#filme{height:460svh;padding:0;overflow:visible;background:#14030a}
+#tela{position:sticky;top:0;height:100svh;overflow:hidden}
+#cine{display:block;width:100%;height:100%}
+.leg{position:absolute;left:20px;right:20px;top:9svh;margin:0 auto;max-width:14em;text-align:center;font:clamp(1.8rem,7vw,3.4rem)/1.2 var(--t);text-shadow:0 2px 24px #14030a;opacity:0}
+#role{position:absolute;left:0;right:0;bottom:118px;margin:auto;text-align:center;color:var(--ouro);font-weight:700}
 /* sala */
 .chat{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 14px 34px #57112a22;margin-top:18px}
 .msg{padding:9px 14px;border-radius:16px 16px 16px 4px;background:var(--bege);align-self:flex-start;max-width:85%;animation:pop .3s}
@@ -115,12 +127,28 @@ body.dentro main{animation:abre .6s}
 
 <main>
 <section id="capa">
-  <canvas id="c3d" aria-hidden="true"></canvas>
-  <div class="camada arco"><img src="fotos/retrato.jpg" alt="Nós dois de branco no dia do casamento"></div>
   <div class="in">
     <h1>Feliz aniversário, Momor</h1>
-    <p>Chefe, marquei uma reunião. Pauta única: o quanto eu te amo. E dessa vez não vale recusar, como você recusava o café.</p>
-    <button id="entrar">Aceitar reunião</button>
+    <p>Sr., marquei uma reunião. Pauta única: o quanto eu te amo. E dessa vez não vale recusar, como o Sr. recusava o café.</p>
+  </div>
+  <div id="garagem">
+    <canvas id="moto" role="img" aria-label="Nós dois na sua Fat Boy"></canvas>
+    <div id="painel">
+      <div id="giro" aria-hidden="true"><i></i></div>
+      <button id="acelerar">Segure para acelerar</button>
+      <p id="proximo" aria-live="polite">Acelere para aceitar a reunião</p>
+    </div>
+  </div>
+</section>
+<div id="vento" aria-hidden="true"></div>
+
+<section id="filme" class="puxado" aria-label="A sua Fat Boy em movimento">
+  <div id="tela">
+    <canvas id="cine" aria-hidden="true"></canvas>
+    <p class="leg">Essa é a sua Fat Boy. Eu só quero a garupa.</p>
+    <p class="leg">Pode vir na minha direção, Sr.</p>
+    <p class="leg">Para onde o Sr. for, eu vou.</p>
+    <p id="role">Role devagar para dar a partida ↓</p>
   </div>
 </section>
 
@@ -131,7 +159,7 @@ body.dentro main{animation:abre .6s}
       <div>
         <p>Você estava em pé, com as mangas da camisa levantadas. Eu olhei uma vez e pronto: me apaixonei ali mesmo, no instante.</p>
         <p>Depois vieram os bons dias quando você chegava, e aquele olhar cheio de carinho quando passava por mim. Só o café que você nunca aceitava.</p>
-        <div class="chat" id="chat" aria-live="polite"><div class="msg">Chat do trabalho. Sua vez, chefe.</div></div>
+        <div class="chat" id="chat" aria-live="polite"><div class="msg">Chat do trabalho. Sua vez, Sr.</div></div>
         <div class="acoes"><button id="bomdia">Dar bom dia</button><button id="cafe" hidden>Aceitar o café</button></div>
       </div>
       <figure class="pola" style="--r:2deg"><img src="fotos/escritorio.jpg" alt="Você no escritório, de camisa branca, recostado na cadeira"><figcaption>Você, fingindo que não estava reparando em ninguém.</figcaption></figure>
@@ -162,7 +190,7 @@ body.dentro main{animation:abre .6s}
     <div class="ficha">
       <h3>Sua avaliação de desempenho</h3>
       <dl><dt>Experiência</dt><dd>vinte anos à minha frente</dd><dt>Soneca</dt><dd>excede as expectativas</dd><dt>Abraço</dt><dd>o melhor da empresa</dd><dt>Teimosia</dt><dd>empatamos</dd><dt>Me apoiar</dt><dd>nunca faltou um dia</dd></dl>
-      <button id="aprovar">Te aprovar, chefe</button>
+      <button id="aprovar">Te aprovar, Sr.</button>
       <div class="carimbo" id="carimbo">Promovido a amor da vida</div>
     </div>
     <figure class="pola" style="--r:2deg;max-width:340px;margin-top:34px"><img src="fotos/soneca.jpg" alt="Você dormindo abraçado no travesseiro" loading="lazy"><figcaption>A prova da sua nota em soneca.</figcaption></figure>
@@ -192,11 +220,12 @@ body.dentro main{animation:abre .6s}
 <section id="estrada">
   <div class="in">
     <h2>Na garupa, eu vou para qualquer lugar</h2>
-    <p>Arraste para girar.</p>
+    <p>Na Fat Boy ou na 390, o meu lugar é na sua garupa. Arraste para girar.</p>
     <div id="palco"><div id="roda"></div></div>
     <div class="setas"><button id="ant" aria-label="Foto anterior">‹</button><button id="prox" aria-label="Próxima foto">›</button></div>
     <div class="duas" style="margin-top:40px">
       <figure class="pola" style="--r:-2deg"><video src="videos/moto.mp4" poster="videos/moto.jpg" controls playsinline preload="none"></video><figcaption>Meu piloto favorito.</figcaption></figure>
+      <figure class="pola" style="--r:1deg"><img src="fotos/ktm.jpg" alt="Você de camisa rosa ao lado da sua KTM 390" loading="lazy"><figcaption>Você e a 390. Lindos os dois, mas eu prefiro o piloto.</figcaption></figure>
       <figure class="pola" style="--r:2deg"><img src="fotos/beijomoto.jpg" alt="Nós dois nos beijando no mirante, com os capacetes no chão" loading="lazy"><figcaption>Dois capacetes, um rumo.</figcaption></figure>
     </div>
     <div class="grade" id="grade"></div>
@@ -288,17 +317,30 @@ function pintar(){
 $$('.gato').forEach(b=>{const i=+b.dataset.g;b.innerHTML=icone;b.setAttribute('aria-label','Gato escondido');
  b.onclick=()=>{const novo=!achados.has(i);achados.add(i);try{localStorage.setItem('gatos',JSON.stringify([...achados]))}catch(e){}
  pintar();chuvaEm(b);avisar(novo?`${gatos[i]} apareceu! Pista: “${pedacos[i]}”`:`${gatos[i]} já está com você.`)}});
-$('#dica').onclick=()=>{const b=$$('.gato').find(b=>!achados.has(+b.dataset.g));if(!b)return;b.scrollIntoView({block:'center'});b.style.opacity=1;chuvaEm(b)};
+$('#dica').onclick=()=>{const b=$$('.gato').find(b=>!achados.has(+b.dataset.g)&&b.offsetParent);if(!b){avisar('Acelere a moto para puxar o próximo capítulo. Tem gato lá na frente.');return}b.scrollIntoView({block:'center'});b.style.opacity=1;chuvaEm(b)};
 pintar();
 
 /* sala */
-$('#entrar').onclick=e=>{chuvaEm(e.target);location.hash='historia'};
-function pagina(){document.body.classList.toggle('dentro',location.hash==='#historia');scrollTo({top:0,behavior:'instant'})}
+const cap=['sala','anos','casa','estrada','pazes','sim','carta','presente'].map(i=>document.getElementById(i));
+let ate=0; cap[0].classList.add('puxado');
+const garagem=$('#garagem');
+function posicionar(){
+ const dentro=location.hash==='#historia';
+ garagem.style.display=dentro&&ate===cap.length-1?'none':'';
+ if(dentro){cap[ate].after(garagem);$('#proximo').textContent=ate<cap.length-1?'Puxe: '+cap[ate+1].querySelector('h2').textContent:''}
+ else{$('#capa').append(garagem);$('#proximo').textContent='Acelere para aceitar a reunião'}
+}
+function pagina(){document.body.classList.toggle('dentro',location.hash==='#historia');posicionar();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',pagina);pagina();
+function puxar(){
+ if(location.hash!=='#historia'){location.hash='historia';return}
+ const s=cap[++ate];s.classList.add('puxado','chega');posicionar();
+ setTimeout(()=>s.scrollIntoView({block:'start'}),60);setTimeout(()=>s.classList.remove('chega'),900);
+}
 function falar(t,eu){const d=document.createElement('div');d.className='msg'+(eu?' eu':'');d.textContent=t;$('#chat').append(d)}
 let dias=0,fugas=0;
 $('#bomdia').onclick=()=>{dias++;
- if(dias==1){falar('Bom dia, chefe 🙂',1);setTimeout(()=>falar('Bom dia. (olhar demorado)'),500)}
+ if(dias==1){falar('Bom dia, Sr. 🙂',1);setTimeout(()=>falar('Bom dia. (olhar demorado)'),500)}
  else if(dias==2){falar('Bom dia! Quer tomar um café?',1);setTimeout(()=>{falar('Hoje não vai dar.');$('#cafe').hidden=false;$('#bomdia').hidden=true},600)}};
 const cafe=$('#cafe');
 function fugir(){cafe.style.transform=`translate(${[60,10,90,0][fugas%4]}px,${[-46,34,8,0][fugas%4]}px)`;fugas++}
@@ -354,12 +396,6 @@ $('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco
   s.add(new THREE.HemisphereLight(0xfff3e6,0x57112a,.95));const l=new THREE.DirectionalLight(0xffffff,.6);l.position.set(3,4,5);s.add(l);
   const o={r,s,c,cv,v:false,f:()=>{}};new IntersectionObserver(e=>o.v=e[0].isIntersecting).observe(cv);cenas.push(o);return o}
  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
- /* corações flutuando na capa */
- const a=cena($('#c3d'),12);
- if(a){const h=new THREE.Shape();h.moveTo(0,-.9);h.bezierCurveTo(-1.5,.1,-.9,1.2,0,.45);h.bezierCurveTo(.9,1.2,1.5,.1,0,-.9);
-  const g=new THREE.ExtrudeGeometry(h,{depth:.3,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:4});g.center();
-  const cs=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(g,mat([0xee8fa6,0xf4c24f,0xc2295a][i%3]));m.position.set((i%2?1:-1)*(2+Math.random()*3),Math.random()*12-6,Math.random()*-5);m.scale.setScalar(.2+Math.random()*.35);a.s.add(m);cs.push(m)}
-  a.f=t=>cs.forEach((m,i)=>{m.rotation.y=t*.6+i;m.position.y=((m.position.y+6+.008)%12)-6})}
  /* paçoca */
  const b=cena($('#pacoca'),7);
  if(b){const g=new THREE.CylinderGeometry(1.15,1.15,1.7,64,24),p=g.attributes.position,cor=[],c=new THREE.Color();
@@ -384,6 +420,166 @@ $('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco
   if(o.w!==w||o.h!==h){o.w=w;o.h=h;o.r.setSize(w,h,false);o.c.aspect=w/h;o.c.updateProjectionMatrix()}
   o.f(t);o.r.render(o.s,o.c)});requestAnimationFrame(loop)}
  requestAnimationFrame(loop);
+})();
+
+/* ronco: dois pulsos desiguais por ciclo, como um V2 */
+let som,motor,ganho,filtro;
+function ligarRonco(){
+ try{
+  if(!som){som=new (window.AudioContext||window.webkitAudioContext)();
+   const sr=som.sampleRate,n=Math.floor(sr*.14),buf=som.createBuffer(1,n,sr),d=buf.getChannelData(0);
+   for(const ini of [0,.4375]){const i0=Math.floor(ini*n);for(let i=0;i<sr*.05;i++){const t=i/sr,e=Math.exp(-t*75);d[(i0+i)%n]+=e*(Math.sin(6.283*62*t)*.8+Math.sin(6.283*124*t)*.3+(Math.random()-.5)*.5)}}
+   motor=som.createBufferSource();motor.buffer=buf;motor.loop=true;filtro=som.createBiquadFilter();filtro.type='lowpass';ganho=som.createGain();ganho.gain.value=0;
+   motor.connect(filtro).connect(ganho).connect(som.destination);motor.start()}
+  som.resume();
+ }catch(e){}
+}
+let segurando=false,carga=0,rpm=0,arranque=0,antes=0,voltando=0,vibrou=0;
+const ac_=$('#acelerar');
+function apertar(){if(arranque)return;segurando=true;ligarRonco()}
+const soltar=()=>segurando=false;
+ac_.onpointerdown=e=>{try{ac_.setPointerCapture(e.pointerId)}catch(_){}apertar()};
+ac_.onpointerup=ac_.onpointercancel=ac_.onlostpointercapture=soltar;
+ac_.oncontextmenu=e=>e.preventDefault();
+ac_.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();apertar()}};ac_.onkeyup=soltar;ac_.onblur=soltar;
+addEventListener('blur',soltar);
+function pilotar(ms){
+ const dt=Math.min(.2,(ms-antes)/1000||0);antes=ms;
+ rpm+=((segurando||arranque?1:0)-rpm)*Math.min(1,dt*(segurando?2.6:4));
+ if(!arranque){carga=Math.max(0,Math.min(1,carga+dt*(segurando?.6:-1.2)));
+  if(carga>=1){arranque=.001;segurando=false;chuvaEm(ac_);navigator.vibrate&&navigator.vibrate([80,40,160])}}
+ else{arranque+=dt;if(arranque>.75){arranque=0;carga=0;voltando=1;puxar()}}
+ voltando=Math.max(0,voltando-dt*1.3);
+ if(segurando&&ms-vibrou>140){vibrou=ms;navigator.vibrate&&navigator.vibrate(30)}
+ $('#giro i').style.transform=`scaleX(${carga})`;
+ ac_.textContent=arranque?'Vruuum!':segurando?'Não solta!':'Segure para acelerar';
+ const v=$('#vento');v.style.opacity=calmo?0:Math.max(0,rpm-.35);v.style.backgroundPositionX=v.style.backgroundPositionY=(ms*2)+'px';
+ if(motor){const t=som.currentTime;motor.playbackRate.setTargetAtTime(1+rpm*2.6,t,.06);filtro.frequency.setTargetAtTime(420+rpm*2600,t,.06);
+  ganho.gain.setTargetAtTime(rpm>.04&&!document.hidden?.25+rpm*.5:0,t,.08)}
+ requestAnimationFrame(pilotar);
+}
+requestAnimationFrame(pilotar);
+
+/* a Fat Boy: fotos de estúdio dele, mais a nossa foto na estrada */
+const foto=f=>{const i=new Image();i.src='fotos/'+f;return i};
+const FB={};for(const n of ['esq','dir'])FB[n]={base:foto(`fb-${n}.webp`),topo:foto(`fb-${n}-topo.webp`),rodas:[0,1].map(i=>foto(`fb-${n}-roda${i}.webp`))};
+const FRENTE=foto('fb-frente.webp');
+const EIXOS={esq:[[128,374],[795,375]],dir:[[128,375],[797,374]]};
+const pronta=i=>i.complete&&i.naturalWidth;
+/* desenha a moto com o meio dos pneus apoiado em (x,y) */
+function fatboy(g,lado,x,y,s,ang,v){
+ const m=FB[lado];if(!pronta(m.base))return;
+ g.save();g.translate(x,y);g.scale(s,s);g.translate(-463,-495);
+ g.drawImage(m.base,0,0);
+ if(v>.02){EIXOS[lado].forEach(([cx,cy],i)=>{if(!pronta(m.rodas[i]))return;g.save();g.globalAlpha=Math.min(1,v*2.5);g.translate(cx,cy);g.rotate(ang);g.drawImage(m.rodas[i],-97,-97);g.restore()});
+  if(pronta(m.topo))g.drawImage(m.topo,0,0)}
+ g.restore();
+}
+function coracao(g,x,y,r){g.beginPath();g.moveTo(x,y+r);g.bezierCurveTo(x-r*1.7,y-r*.1,x-r*.9,y-r*1.3,x,y-r*.45);g.bezierCurveTo(x+r*.9,y-r*1.3,x+r*1.7,y-r*.1,x,y+r);g.fill()}
+function brilho(g,x,y,r,cor){const f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,cor);f.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=f;g.fillRect(x-r,y-r,2*r,2*r)}
+/* fumaça: cada cena guarda a sua */
+function fumaca(g,lista,dt,sentido,k){
+ for(let i=lista.length-1;i>=0;i--){const n=lista[i];n.v-=dt*.85;if(n.v<=0){lista.splice(i,1);continue}
+  n.x+=sentido*dt*330*k;n.y-=dt*(n.c?170:50)*k;
+  if(n.c){g.fillStyle=`rgba(238,80,130,${n.v})`;coracao(g,n.x,n.y,(14+(1-n.v)*18)*k)}
+  else brilho(g,n.x,n.y,(16+(1-n.v)*85)*k,`rgba(225,218,222,${n.v*.5})`)}
+}
+const solta=(lista,x,y)=>lista.push({x:x+Math.random()*30,y:y+Math.random()*24,v:1,c:Math.random()<.28});
+
+/* acelerador: capa com a nossa foto, capítulos com a moto dele */
+(function(){
+ const cv=$('#moto'),g=cv.getContext('2d');
+ const estrada=foto('estrada.jpg'),vento=foto('estrada-vento.jpg'),harley=foto('harley.webp');
+ const nuvens=[];let t0=0,anda=0,giro=0,espera=0,visto=true,era=null;
+ new IntersectionObserver(e=>visto=e[0].isIntersecting).observe(cv);
+ function riscos(x,y,rx,ry,forca){g.save();g.translate(x,y);g.scale(rx/ry,1);g.lineCap='round';
+  for(let i=0;i<9;i++){const a=-giro+i*.7;g.strokeStyle=i%2?`rgba(255,255,255,${.4*forca})`:`rgba(20,20,20,${.45*forca})`;g.lineWidth=i%3?5:9;g.beginPath();g.arc(0,0,ry*(.42+(i%4)*.13),a,a+.5+forca);g.stroke()}g.restore()}
+ function quadro(ms){
+  requestAnimationFrame(quadro);const dt=Math.min(.1,(ms-t0)/1000||0);t0=ms;
+  if(!visto||!cv.clientWidth)return;
+  const capa=location.hash!=='#historia';if(capa!==era){era=capa;nuvens.length=0;
+   cv.setAttribute('aria-label',capa?'Nós dois na sua Fat Boy':'A sua Fat Boy')}
+  const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio,2)),h=Math.round(w*2/3);
+  if(cv.width!==w){cv.width=w;cv.height=h}
+  const v=calmo?0:rpm,t=ms/1000,p=arranque/.75,treme=Math.sin(t*55)*3*v+Math.sin(t*8)*.8;
+  g.setTransform(w/1200,0,0,w/1200,0,0);
+  anda=(anda+dt*v*v*3200)%2400;giro+=dt*v*30;espera-=dt;
+  const sai=rpm>.2&&espera<0&&!calmo;if(sai)espera=.09-rpm*.06;
+  if(capa){
+   if(pronta(estrada))g.drawImage(estrada,0,0);
+   if(v>.03&&pronta(vento)){g.globalAlpha=Math.min(1,v*2.2);for(const x of [anda-2400,anda])g.drawImage(vento,x,0);g.globalAlpha=1}
+   const x=arranque?-Math.pow(p,3)*1400:Math.pow(voltando,3)*1300;
+   g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x+545,682,360,16,.02,0,7);g.fill();
+   g.save();g.translate(x,treme);
+   if(arranque){g.translate(810,665);g.rotate(Math.sin(Math.min(1,p)*Math.PI*.8)*.3);g.translate(-810,-665)}
+   if(pronta(harley))g.drawImage(harley,0,95);
+   if(v>.08){riscos(296,577,84,92,v);riscos(826,588,66,72,v)}
+   g.globalCompositeOperation='lighter';brilho(g,326,378,170,`rgba(255,230,160,${.3+v*.4})`);g.restore();
+   if(sai)solta(nuvens,x+780,625);fumaca(g,nuvens,dt,1,1);
+  }else{
+   g.fillStyle='#14030a';g.fillRect(0,0,1200,800);
+   brilho(g,600,430,620,'rgba(194,41,90,.75)');brilho(g,600,390,330,'rgba(255,214,190,.4)');
+   g.fillStyle='#241016';g.fillRect(0,650,1200,150);
+   g.fillStyle='#f4c24f';for(let i=-1;i<7;i++)g.fillRect(i*220-(anda%220)+110,718,110,9);
+   const x=600+(arranque?Math.pow(p,3)*1400:-Math.pow(voltando,3)*1300);
+   g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.ellipse(x,652,500,20,0,0,7);g.fill();
+   g.save();g.translate(0,treme);
+   if(arranque){g.translate(x-370,650);g.rotate(-Math.sin(Math.min(1,p)*Math.PI*.8)*.3);g.translate(370-x,-650)}
+   fatboy(g,'dir',x,650,1.14,giro,v);
+   g.globalCompositeOperation='lighter';brilho(g,x+395,340,100+v*120,`rgba(255,240,200,${.35+v*.5})`);g.restore();
+   if(sai)solta(nuvens,x-450,505);fumaca(g,nuvens,dt,-1,1);
+  }
+ }
+ requestAnimationFrame(quadro);
+})();
+
+/* o filme: a rolagem é o controle de reprodução */
+(function(){
+ const sec=$('#filme'),cv=$('#cine'),g=cv.getContext('2d'),legs=$$('.leg'),nuvens=[];
+ const lim=v=>Math.max(0,Math.min(1,v)),trecho=(p,a,b)=>lim((p-a)/(b-a)),suave=v=>v*v*(3-2*v),mix=(a,b,v)=>a+(b-a)*v;
+ let p=0,t0=0,antesX=0,v=0,espera=0;
+ function quadro(ms){
+  requestAnimationFrame(quadro);const dt=Math.min(.1,(ms-t0)/1000||0);t0=ms;
+  if(!cv.clientWidth)return;const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const alvo=lim(-r.top/(r.height-cv.clientHeight));p=calmo?alvo:p+(alvo-p)*Math.min(1,dt*9);
+  const d=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  g.setTransform(d,0,0,d,0,0);
+  const chao=H*.72,s=Math.min(W*.96/926,H*.46/505),t=ms/1000;
+  g.fillStyle='#14030a';g.fillRect(0,0,W,H);
+  brilho(g,W/2,chao-H*.18,Math.max(W,H)*.62,'rgba(194,41,90,.7)');brilho(g,W/2,chao-H*.2,Math.min(W,H)*.55,'rgba(255,214,190,.34)');
+  /* nome gigante passando ao fundo */
+  g.font=`${Math.min(W*.42,H*.34)}px 'Young Serif',Georgia,serif`;g.textAlign='center';g.fillStyle='rgba(238,143,166,.16)';
+  g.fillText('Momor',W*(1.05-p*1.1),chao-H*.2);
+  g.fillStyle='#241016';g.fillRect(0,chao,W,H-chao);
+  g.fillStyle='#f4c24f';const passo=200;for(let i=-1;i<W/passo+1;i++)g.fillRect(i*passo+((p*2600)%passo),chao+H*.075,90,6);
+  let x=W/2,flash=0;
+  if(p<.36){ /* chega pela direita, para e segue */
+   x=p<.27?mix(W+480*s,W/2,suave(trecho(p,0,.19))):mix(W/2,-500*s,Math.pow(trecho(p,.27,.36),2));
+  }else if(p>=.68){ /* lado do escapamento, depois arranca */
+   x=mix(W/2,W+560*s,Math.pow(trecho(p,.84,1),2));flash=1-trecho(p,.68,.74);
+  }
+  const vel=lim(Math.abs(x-antesX)/Math.max(dt,.016)/(W*.9));antesX=x;v+=((calmo?0:vel)-v)*Math.min(1,dt*8);
+  const treme=calmo?0:Math.sin(t*50)*1.4*(p>=.68?1:v);
+  if(p<.36){
+   sombra(x,480*s);fatboy(g,'esq',x,chao+treme,s,x/(120*s),v);
+  }else if(p<.68){ /* de frente, vindo para cima */
+   const k=Math.pow(trecho(p,.36,.68),2.2),sf=Math.min(W/420,H*.55/562)*mix(.32,2.3,k),y=chao+H*.3*k+treme;
+   sombra(W/2,190*sf);
+   if(pronta(FRENTE))g.drawImage(FRENTE,W/2-216*sf,y-548*sf,420*sf,562*sf);
+   g.save();g.globalCompositeOperation='lighter';brilho(g,W/2,y-404*sf,(60+340*k)*sf,`rgba(255,240,205,${.5+.5*k})`);g.restore();
+   flash=trecho(p,.62,.68);
+  }else{
+   sombra(x,480*s);fatboy(g,'dir',x,chao+treme,s,x/(120*s),Math.max(v,p>.8?trecho(p,.8,.86):0));
+   espera-=dt;if(!calmo&&espera<0){espera=p>.84?.03:.12;solta(nuvens,x-395*s,chao-135*s)}
+  }
+  if(p>=.68)fumaca(g,nuvens,dt,-1,s*1.4);else nuvens.length=0;
+  if(flash>0){g.fillStyle=`rgba(255,238,226,${flash})`;g.fillRect(0,0,W,H)}
+  [[.1,.34],[.38,.61],[.72,.97]].forEach(([a,b],i)=>legs[i].style.opacity=trecho(p,a,a+.04)*(1-trecho(p,b-.04,b)));
+  $('#role').style.opacity=1-trecho(p,0,.05);
+  function sombra(cx,rx){g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.ellipse(cx,chao+3,rx,rx*.05,0,0,7);g.fill()}
+ }
+ requestAnimationFrame(quadro);
 })();
 </script>
 </body>
