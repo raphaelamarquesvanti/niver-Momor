@@ -421,8 +421,8 @@ $('#caixa').onclick=()=>{if(achados.size<5)avisar('Ainda trancada. Ache os cinco
   gr.add(bx(2.4,1.9,2.4,vm),bx(.4,1.92,2.44,om),bx(2.44,1.92,.4,om));
   const tp=new THREE.Group();tp.add(bx(2.7,.45,2.7,vm),bx(.42,.47,2.74,om),bx(2.74,.47,.42,om));
   [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,12,32),om);l.position.set(s*.4,.55,0);l.rotation.z=s*-.5;tp.add(l)});
-  tp.position.y=1.15;gr.add(tp);gr.position.y=-.7;d.s.add(gr);
-  d.f=t=>{gr.rotation.y=t*.5;if(aberto){abrindo=Math.min(1,abrindo+.015);tp.position.y=1.15+abrindo*2.2;tp.rotation.z=abrindo*.7;tp.position.x=abrindo*1.4}else tp.position.y=1.15+Math.abs(Math.sin(t*2))*.07}}
+  tp.position.y=1.15;gr.add(tp);gr.position.y=-1;d.s.add(gr);
+  d.f=t=>{gr.rotation.y=t*.5;if(aberto){abrindo=Math.min(1,abrindo+.015);tp.position.y=1.15+abrindo*1.1;tp.rotation.z=-abrindo*.55;tp.position.x=abrindo*1.5}else tp.position.y=1.15+Math.abs(Math.sin(t*2))*.07}}
  function loop(ms){const t=calmo?0:ms/1000;cenas.forEach(o=>{if(!o.v)return;const w=o.cv.clientWidth,h=o.cv.clientHeight;
   if(o.w!==w||o.h!==h){o.w=w;o.h=h;o.r.setSize(w,h,false);o.c.aspect=w/h;o.c.updateProjectionMatrix()}
   o.f(t);o.r.render(o.s,o.c)});requestAnimationFrame(loop)}
@@ -504,7 +504,7 @@ const solta=(lista,x,y)=>lista.push({x:x+Math.random()*30,y:y+Math.random()*24,v
  function quadro(ms){
   requestAnimationFrame(quadro);const dt=Math.min(.1,(ms-t0)/1000||0);t0=ms;
   if(!visto||!cv.clientWidth)return;
-  const capa=location.hash!=='#historia';if(capa!==era){era=capa;nuvens.length=0;
+  const capa=location.hash!=='#historia'||ate===cap.length-2; /* primeira e última: a nossa foto */if(capa!==era){era=capa;nuvens.length=0;
    cv.setAttribute('aria-label',capa?'Nós dois na sua Fat Boy':'A sua Fat Boy')}
   const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio,2)),h=Math.round(w*2/3);
   if(cv.width!==w){cv.width=w;cv.height=h}
